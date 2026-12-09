@@ -1,0 +1,72 @@
+[
+  {
+    "nombre": "Queso Mozzarella",
+    "categoria": "lácteos",
+    "unidadMedida": "kilogramos",
+    "stockActual": 15.5,
+    "stockMinimo": 5
+  },
+  {
+    "nombre": "Leche Entera",
+    "categoria": "lácteos",
+    "unidadMedida": "litros",
+    "stockActual": 24,
+    "stockMinimo": 10
+  },
+  {
+    "nombre": "Pechuga de Pollo",
+    "categoria": "carnes",
+    "unidadMedida": "kilogramos",
+    "stockActual": 8,
+    "stockMinimo": 10
+  },
+  {
+    "nombre": "Carne Molida de Res",
+    "categoria": "carnes",
+    "unidadMedida": "kilogramos",
+    "stockActual": 12,
+    "stockMinimo": 4
+  },
+  {
+    "nombre": "Tomate Riñón",
+    "categoria": "vegetales",
+    "unidadMedida": "kilogramos",
+    "stockActual": 6.5,
+    "stockMinimo": 3
+  },
+  {
+    "nombre": "Cebolla Paiteña",
+    "categoria": "vegetales",
+    "unidadMedida": "kilogramos",
+    "stockActual": 2,
+    "stockMinimo": 4
+  },
+  {
+    "nombre": "Masa para Pizza Mediana",
+    "categoria": "masas",
+    "unidadMedida": "unidades",
+    "stockActual": 45,
+    "stockMinimo": 15
+  },
+  {
+    "nombre": "Masa de Hojaldre",
+    "categoria": "masas",
+    "unidadMedida": "kilogramos",
+    "stockActual": 7,
+    "stockMinimo": 2.5
+  },
+  {
+    "nombre": "Caja de Cartón para Pizza",
+    "categoria": "empaques",
+    "unidadMedida": "unidades",
+    "stockActual": 120,
+    "stockMinimo": 50
+  },
+  {
+    "nombre": "Envase Plástico 500ml",
+    "categoria": "empaques",
+    "unidadMedida": "unidades",
+    "stockActual": 30,
+    "stockMinimo": 40
+  }
+]
