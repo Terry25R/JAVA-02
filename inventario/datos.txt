@@ -1,0 +1,10 @@
+Queso Mozzarella;lácteos;kilogramos;15.5;5
+Leche Entera;lácteos;litros;24;10
+Pechuga de Pollo;carnes;kilogramos;8;10
+Carne Molida de Res;carnes;kilogramos;12;4
+Tomate Riñón;vegetales;kilogramos;6.5;3
+Cebolla Paiteña;vegetales;kilogramos;2;4
+Masa para Pizza Mediana;masas;unidades;45;15
+Masa de Hojaldre;masas;kilogramos;7;2.5
+Caja de Cartón para Pizza;empaques;unidades;120;50
+Envase Plástico 500ml;empaques;unidades;30;40

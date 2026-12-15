@@ -1,4 +1,4 @@
-package terry;
+package terry.dominio;
 
 public class Insumo {
     private String nombre;
