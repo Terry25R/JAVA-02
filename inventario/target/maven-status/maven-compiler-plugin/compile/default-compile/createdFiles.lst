@@ -2,8 +2,11 @@ terry\infraestructura\InsumoRepositorioTXT.class
 terry\infraestructura\InsumoRepositorioJSON.class
 terry\presentacion\InsumoVentana$1.class
 terry\dominio\Insumo.class
+terry\presentacion\InsumoSalida.class
+terry\presentacion\InsumoHTML.class
 terry\infraestructura\InsumoRepositorioHTML.class
 terry\presentacion\InsumoVentana.class
 terry\App.class
+terry\presentacion\InsumoConsola.class
 terry\aplicacion\InsumoServicio.class
 terry\dominio\InsumoRepositorio.class

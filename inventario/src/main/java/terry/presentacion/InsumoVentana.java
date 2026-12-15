@@ -7,7 +7,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
-public class InsumoVentana {
+public class InsumoVentana implements InsumoSalida {
     private final JFrame frame;
 
     public InsumoVentana() {
@@ -17,6 +17,7 @@ public class InsumoVentana {
         frame.setLocationRelativeTo(null);
     }
 
+    @Override
     public void show(List<Insumo> lista) {
         String[] columnas = {"Nombre", "Categoría", "Unidad", "Stock Actual", "Stock Mínimo", "Estado"};
         DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
