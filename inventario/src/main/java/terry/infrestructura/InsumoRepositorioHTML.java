@@ -37,6 +37,7 @@ public class InsumoRepositorioHTML implements InsumoRepositorio {
                     celdas.add(valor);
                 }
 
+                // Coincide exactamente con los 5 atributos de Insumo
                 if (celdas.size() == 5) {
                     Insumo insumo = new Insumo(
                             celdas.get(0),
