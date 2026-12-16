@@ -7,6 +7,7 @@ terry\presentacion\InsumoSalida.class
 terry\infraestructura\InsumoRepositorioHTML.class
 terry\presentacion\InsumoConsola.class
 terry\aplicacion\InsumoServicio.class
+terry\aplicacion\InsumoSalidaFactory.class
 terry\presentacion\InsumoHTML.class
 terry\presentacion\InsumoVentana.class
 terry\App.class

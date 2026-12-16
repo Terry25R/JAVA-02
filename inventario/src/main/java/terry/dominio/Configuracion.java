@@ -8,7 +8,10 @@ public class Configuracion {
     private String nombreArchivoHTML;
     private String nombrePlantillaHTML;
 
-    // Constructor
+    // Constructores
+    public Configuracion() {
+    }
+
     public Configuracion(
         String tipoArchivo,
         String nombreArchivo,

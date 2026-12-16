@@ -2,10 +2,11 @@ package terry;
 
 import terry.aplicacion.ConfiguracionFactory;
 import terry.aplicacion.InsumoRepositorioFactory;
+import terry.aplicacion.InsumoSalidaFactory;
 import terry.dominio.Configuracion;
 import terry.dominio.Insumo;
 import terry.dominio.InsumoRepositorio;
-import terry.presentacion.InsumoHTML;
+import terry.presentacion.InsumoSalida;
 
 import java.util.List;
 
@@ -19,7 +20,8 @@ public class App {
         );
         List<Insumo> lista = repo.getAll();
 
-        InsumoHTML html = new InsumoHTML();
-        html.show(lista);
+        InsumoSalidaFactory salidaFactory = new InsumoSalidaFactory(config.getTipoSalida());
+        InsumoSalida salida = salidaFactory.get(config.getTipoSalida());
+        salida.show(lista);
     }
 }

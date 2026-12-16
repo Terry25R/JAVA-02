@@ -1,26 +1,19 @@
 package terry.aplicacion;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import terry.dominio.Configuracion;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
 
 public class ConfiguracionFactory {
-
     public static Configuracion get() {
-        return get("configuracion.json");
-    }
-
-    public static Configuracion get(String rutaArchivo) {
+        Configuracion config = new Configuracion();
         try {
-            String contenido = Files.readString(Path.of(rutaArchivo));
+            String contenido = Files.readString(Path.of("configuracion.json"));
             JsonArray datos = JsonParser.parseString(contenido).getAsJsonArray();
-            Configuracion config = null;
-
             for (JsonElement elemento : datos) {
                 JsonObject campos = elemento.getAsJsonObject();
                 config = new Configuracion(
@@ -33,7 +26,8 @@ public class ConfiguracionFactory {
             }
             return config;
         } catch (Exception e) {
-            throw new RuntimeException("Error al leer el archivo de configuración", e);
+            String message = "Error al leer el archivo de configuración.";
+            throw new RuntimeException(message, e);
         }
     }
 }
