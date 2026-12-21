@@ -6,6 +6,7 @@ C:\progs\JAVA-02\inventario\src\main\java\terry\App.java
 C:\progs\JAVA-02\inventario\src\main\java\terry\dominio\Configuracion.java
 C:\progs\JAVA-02\inventario\src\main\java\terry\dominio\Insumo.java
 C:\progs\JAVA-02\inventario\src\main\java\terry\dominio\InsumoRepositorio.java
+C:\progs\JAVA-02\inventario\src\main\java\terry\infrestructura\InsumoRepositorioDB.java
 C:\progs\JAVA-02\inventario\src\main\java\terry\infrestructura\InsumoRepositorioHTML.java
 C:\progs\JAVA-02\inventario\src\main\java\terry\infrestructura\InsumoRepositorioJSON.java
 C:\progs\JAVA-02\inventario\src\main\java\terry\infrestructura\InsumoRepositorioTXT.java

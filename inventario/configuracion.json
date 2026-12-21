@@ -1,9 +1,12 @@
 [
   {
-    "tipoArchivo": "JSON",
+    "tipoEntrada": "JSON",
     "nombreArchivo": "datos/datos.json",
     "tipoSalida": "VENTANA",
     "nombreArchivoHTML": "resultados/lista.html",
-    "nombrePlantillaHTML": "recursos/plantillaHTML.txt"
+    "nombrePlantillaHTML": "recursos/plantillaHTML.txt",
+    "DBUrl": "jdbc:mysql://localhost:3308/inventario",
+    "DBUser": "admin",
+    "DBPassword": "admin"
   }
 ]

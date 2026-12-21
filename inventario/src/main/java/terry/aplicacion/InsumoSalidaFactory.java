@@ -6,16 +6,8 @@ import terry.presentacion.InsumoSalida;
 import terry.presentacion.InsumoVentana;
 
 public class InsumoSalidaFactory {
-    // Atributos
-    private String tipoSalida;
 
-    // Constructor
-    public InsumoSalidaFactory(String tipoSalida) {
-        this.tipoSalida = tipoSalida;
-    }
-
-    // Métodos
-    public InsumoSalida get(String tipo) {
+    public static InsumoSalida get(String tipo) {
         switch (tipo.toUpperCase()) {
             case "CONSOLA" -> { return new InsumoConsola(); }
             case "HTML"    -> { return new InsumoHTML(); }

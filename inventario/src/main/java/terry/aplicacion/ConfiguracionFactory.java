@@ -1,33 +1,52 @@
 package terry.aplicacion;
 
-import terry.dominio.Configuracion;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonParser;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonElement;
+import terry.dominio.Configuracion;
 
 public class ConfiguracionFactory {
-    public static Configuracion get() {
-        Configuracion config = new Configuracion();
+
+    public static Configuracion get(String ruta) {
         try {
-            String contenido = Files.readString(Path.of("configuracion.json"));
-            JsonArray datos = JsonParser.parseString(contenido).getAsJsonArray();
-            for (JsonElement elemento : datos) {
-                JsonObject campos = elemento.getAsJsonObject();
-                config = new Configuracion(
-                    campos.get("tipoArchivo").getAsString(),
-                    campos.get("nombreArchivo").getAsString(),
-                    campos.get("tipoSalida").getAsString(),
-                    campos.get("nombreArchivoHTML").getAsString(),
-                    campos.get("nombrePlantillaHTML").getAsString()
-                );
+            String contenido = Files.readString(Path.of(ruta), StandardCharsets.UTF_8);
+            JsonElement elemento = JsonParser.parseString(contenido);
+
+            JsonObject fila;
+            if (elemento.isJsonArray()) {
+                if (elemento.getAsJsonArray().size() == 0) {
+                    throw new RuntimeException("El archivo de configuración está vacío: " + ruta);
+                }
+                fila = elemento.getAsJsonArray().get(0).getAsJsonObject();
+            } else {
+                fila = elemento.getAsJsonObject();
             }
-            return config;
-        } catch (Exception e) {
-            String message = "Error al leer el archivo de configuración.";
-            throw new RuntimeException(message, e);
+
+            String tipoEntrada = fila.get("tipoEntrada").getAsString();
+            String nombreArchivo = fila.get("nombreArchivo").getAsString();
+            String tipoSalida = fila.get("tipoSalida").getAsString();
+            String nombreArchivoHTML = fila.get("nombreArchivoHTML").getAsString();
+            String nombrePlantillaHTML = fila.get("nombrePlantillaHTML").getAsString();
+            String DBUrl = fila.get("DBUrl").getAsString();
+            String DBUser = fila.get("DBUser").getAsString();
+            String DBPassword = fila.get("DBPassword").getAsString();
+
+            return new Configuracion(
+                tipoEntrada,
+                nombreArchivo,
+                tipoSalida,
+                nombreArchivoHTML,
+                nombrePlantillaHTML,
+                DBUrl,
+                DBUser,
+                DBPassword
+            );
+        } catch (IOException e) {
+            throw new RuntimeException("Error al leer el archivo de configuración: " + ruta, e);
         }
     }
 }

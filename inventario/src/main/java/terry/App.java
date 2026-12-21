@@ -1,5 +1,6 @@
 package terry;
 
+import java.util.List;
 import terry.aplicacion.ConfiguracionFactory;
 import terry.aplicacion.InsumoRepositorioFactory;
 import terry.aplicacion.InsumoSalidaFactory;
@@ -8,20 +9,21 @@ import terry.dominio.Insumo;
 import terry.dominio.InsumoRepositorio;
 import terry.presentacion.InsumoSalida;
 
-import java.util.List;
-
 public class App {
     public static void main(String[] args) {
-        Configuracion config = ConfiguracionFactory.get();
+        // 1. Leer configuracion.json desde la raíz del proyecto
+        Configuracion config = ConfiguracionFactory.get("configuracion.json");
 
-        InsumoRepositorio repo = InsumoRepositorioFactory.get(
-                config.getTipoArchivo(),
-                config.getNombreArchivo()
-        );
-        List<Insumo> lista = repo.getAll();
+        // 2. Pedir el repositorio según tipoEntrada (TXT, JSON, HTML o DB)
+        InsumoRepositorio repositorio = InsumoRepositorioFactory.get(config);
 
-        InsumoSalidaFactory salidaFactory = new InsumoSalidaFactory(config.getTipoSalida());
-        InsumoSalida salida = salidaFactory.get(config.getTipoSalida());
+        // 3. Traer la lista de insumos
+        List<Insumo> lista = repositorio.getAll();
+
+        // 4. Pedir la salida (CONSOLA, HTML o VENTANA) según tipoSalida
+        InsumoSalida salida = InsumoSalidaFactory.get(config.getTipoSalida());
+
+        // 5. Mostrar los insumos
         salida.show(lista);
     }
 }
