@@ -1,6 +1,6 @@
 [
   {
-    "tipoEntrada": "JSON",
+    "tipoEntrada": "DB",
     "nombreArchivo": "datos/datos.json",
     "tipoSalida": "VENTANA",
     "nombreArchivoHTML": "resultados/lista.html",
