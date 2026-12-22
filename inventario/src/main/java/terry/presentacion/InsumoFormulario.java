@@ -1,58 +1,107 @@
 package terry.presentacion;
 
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
+import javax.swing.*;
+import terry.dominio.Insumo;
 
 public class InsumoFormulario {
     // Atributos
     private JPanel panel;
+    private JTextField txtNombre;
+    private JTextField txtCategoria;
+    private JTextField txtUnidadMedida;
+    private JTextField txtStockActual;
+    private JTextField txtStockMinimo;
+
+    private JButton btnGrabar;
+    private JButton btnBorrar;
 
     // Constructor
     public InsumoFormulario() {
-        // Creación de etiquetas y campos
-        JLabel lblNombre = new JLabel("Insumo:");
-        JTextField txtNombre = new JTextField(12);
-
+        // Crear el par etiqueta-campo para cada atributo
+        JLabel lblNombre = new JLabel("Nombre:");
         JLabel lblCategoria = new JLabel("Categoría:");
-        JTextField txtCategoria = new JTextField(12);
+        JLabel lblUnidadMedida = new JLabel("Unidad de medida:");
+        JLabel lblStockActual = new JLabel("Stock actual:");
+        JLabel lblStockMinimo = new JLabel("Stock mínimo:");
 
-        JLabel lblStockActual = new JLabel("Stock Actual:");
-        JTextField txtStockActual = new JTextField(12);
+        this.txtNombre = new JTextField(12);
+        this.txtCategoria = new JTextField(12);
+        this.txtUnidadMedida = new JTextField(12);
+        this.txtStockActual = new JTextField(12);
+        this.txtStockMinimo = new JTextField(12);
 
-        // Creación de botones
-        JButton btnGrabar = new JButton("Grabar");
-        JButton btnBorrar = new JButton("Borrar");
+        // Crear los botones del formulario
+        this.btnGrabar = new JButton("Grabar");
+        this.btnBorrar = new JButton("Borrar");
 
-        // Creación del panel manteniendo el GridLayout de clase
-        this.panel = new JPanel(new GridLayout(0, 2, 5, 5));
+        // Configuración del panel
+        this.panel = new JPanel(new GridLayout(6, 2, 5, 5));
 
-        // Colocar cada componente dentro de su propio FlowLayout
-        this.panel.add(envolver(lblNombre, FlowLayout.LEFT));
-        this.panel.add(envolver(txtNombre, FlowLayout.LEFT));
+        panel.add(lblNombre);
+        panel.add(txtNombre);
 
-        this.panel.add(envolver(lblCategoria, FlowLayout.LEFT));
-        this.panel.add(envolver(txtCategoria, FlowLayout.LEFT));
+        panel.add(lblCategoria);
+        panel.add(txtCategoria);
 
-        this.panel.add(envolver(lblStockActual, FlowLayout.LEFT));
-        this.panel.add(envolver(txtStockActual, FlowLayout.LEFT));
+        panel.add(lblUnidadMedida);
+        panel.add(txtUnidadMedida);
 
-        this.panel.add(envolver(btnGrabar, FlowLayout.CENTER));
-        this.panel.add(envolver(btnBorrar, FlowLayout.CENTER));
+        panel.add(lblStockActual);
+        panel.add(txtStockActual);
+
+        panel.add(lblStockMinimo);
+        panel.add(txtStockMinimo);
+
+        panel.add(btnGrabar);
+        panel.add(btnBorrar);
     }
 
-    // Métodos
-    private JPanel envolver(JComponent componente, int alineacion) {
-        JPanel contenedor = new JPanel(new FlowLayout(alineacion, 0, 0));
-        contenedor.add(componente);
-        return contenedor;
-    }
-
+    // Métodos getters
     public JPanel getPanel() {
         return panel;
+    }
+
+    public JButton getBtnGrabar() {
+        return btnGrabar;
+    }
+
+    public JButton getBtnBorrar() {
+        return btnBorrar;
+    }
+
+    // Método para leer datos del formulario
+    public Insumo leerDatos() {
+        String nombre = this.txtNombre.getText().trim();
+        String categoria = this.txtCategoria.getText().trim();
+        String unidadMedida = this.txtUnidadMedida.getText().trim();
+        String stockActualTexto = this.txtStockActual.getText().trim();
+        String stockMinimoTexto = this.txtStockMinimo.getText().trim();
+
+        if (nombre.isEmpty() || categoria.isEmpty() || unidadMedida.isEmpty()
+                || stockActualTexto.isEmpty() || stockMinimoTexto.isEmpty()) {
+            throw new RuntimeException("Completa todos los campos antes de grabar.");
+        }
+
+        double stockActual;
+        double stockMinimo;
+        try {
+            stockActual = Double.parseDouble(stockActualTexto);
+            stockMinimo = Double.parseDouble(stockMinimoTexto);
+        } catch (NumberFormatException ex) {
+            throw new RuntimeException("Stock actual y stock mínimo deben ser números válidos.", ex);
+        }
+
+        Insumo insumo = new Insumo(nombre, categoria, unidadMedida, stockActual, stockMinimo);
+        return insumo;
+    }
+
+    // Método para cargar datos al formulario
+    public void cargarDatos(Insumo insumo) {
+        this.txtNombre.setText(insumo.getNombre());
+        this.txtCategoria.setText(insumo.getCategoria());
+        this.txtUnidadMedida.setText(insumo.getUnidadMedida());
+        this.txtStockActual.setText(String.valueOf(insumo.getStockActual()));
+        this.txtStockMinimo.setText(String.valueOf(insumo.getStockMinimo()));
     }
 }

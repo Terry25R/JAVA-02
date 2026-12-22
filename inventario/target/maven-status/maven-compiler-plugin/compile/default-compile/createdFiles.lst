@@ -13,6 +13,7 @@ terry\presentacion\InsumoHTML.class
 terry\presentacion\InsumoVentana.class
 terry\App.class
 terry\dominio\Configuracion.class
+terry\presentacion\InsumoTabla$1.class
 terry\presentacion\InsumoFormulario.class
 terry\aplicacion\ConfiguracionFactory.class
 terry\dominio\InsumoRepositorio.class

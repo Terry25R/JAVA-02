@@ -7,7 +7,9 @@ import terry.aplicacion.InsumoSalidaFactory;
 import terry.dominio.Configuracion;
 import terry.dominio.Insumo;
 import terry.dominio.InsumoRepositorio;
+import terry.infraestructura.InsumoRepositorioDB;
 import terry.presentacion.InsumoSalida;
+import terry.presentacion.InsumoVentana;
 
 public class App {
     public static void main(String[] args) {
@@ -23,7 +25,12 @@ public class App {
         // 4. Pedir la salida (CONSOLA, HTML o VENTANA) según tipoSalida
         InsumoSalida salida = InsumoSalidaFactory.get(config.getTipoSalida());
 
-        // 5. Mostrar los insumos
+        // 5. Conectar el repositorio DB a la ventana para habilitar Grabar y Borrar
+        if (salida instanceof InsumoVentana && repositorio instanceof InsumoRepositorioDB) {
+            ((InsumoVentana) salida).setRepositorio((InsumoRepositorioDB) repositorio);
+        }
+
+        // 6. Mostrar los insumos
         salida.show(lista);
     }
 }
